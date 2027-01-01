@@ -1,39 +1,37 @@
 # AI-Powered Research & Content Creation Crew
 
-A Streamlit application powered by CrewAI. Five agents collaborate in sequence:
+<p align="center"><strong>Research, plan, write and review content with a team of specialised AI agents.</strong></p>
+<p align="center">![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![CrewAI](https://img.shields.io/badge/Agents-CrewAI-5A3EBA) ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)</p>
 
-1. Research Agent — researches the topic and gathers source URLs.
-2. Content Strategist Agent — defines the audience and article outline.
-3. Content Writer Agent — writes the article.
-4. Editor & Fact-Checker Agent — edits the article and flags unsupported claims.
-5. SEO Agent — creates SEO metadata, keywords and headings.
+## Overview
+A Streamlit application powered by CrewAI. Five agents collaborate to turn a topic into a structured content draft.
 
-## Setup (Windows PowerShell)
+## Agent team
+1. **Research Agent** — gathers research notes and source links.
+2. **Content Strategist** — defines the audience and outline.
+3. **Content Writer** — drafts the content.
+4. **Editor & Fact-Checker** — reviews clarity and flags unsupported claims.
+5. **SEO Agent** — prepares SEO metadata and headings.
 
+## Setup
 ```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+git clone https://github.com/sariya2007/AI-Content-Crew.git
+cd AI-Content-Crew
+py -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
-notepad .env
 ```
-
-Add your own Groq and Serper API keys to `.env`, then run:
-
-```powershell
+Add the required Groq and Serper credentials to local `.env`, then run:
+```bash
 streamlit run app.py
 ```
 
-## CI/CD
+## CI
+A GitHub Actions workflow is included for dependency installation and test execution on pushes and pull requests to `main`.
 
-GitHub Actions runs dependency installation and pytest automatically on pushes and pull requests to `main`.
+## Responsible use & security
+Verify sources and factual claims before publishing. Never commit `.env` or real API keys. For hosted deployment, configure secrets in the hosting provider.
 
-For automatic hosting deployment, connect this repository to Streamlit Community Cloud and add `GROQ_API_KEY` and `SERPER_API_KEY` in the app's Secrets settings. Deployment is then triggered by approved pushes to the connected branch.
-
-## Security
-
-Never commit `.env` or publish API keys. The `.gitignore` file excludes `.env`.
-
-## Notes
-
-Research quality depends on the search results and model output. Always review generated sources and factual claims before publishing.
+## Repository
+[Open AI Content Crew](https://github.com/sariya2007/AI-Content-Crew)
