@@ -14,7 +14,7 @@ def run_content_crew(topic: str):
         raise ValueError("SERPER_API_KEY is missing in .env")
 
     llm = LLM(
-        model="groq/llama-3.3-70b-versatile",
+        model="groq/openai/gpt-oss-120b",
         api_key=groq_key
     )
     search_tool = SerperDevTool()
